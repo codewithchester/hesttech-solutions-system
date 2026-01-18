@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hire Amegbor Emmanuel | HestTech Solutions</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+         :root {
+            --accent-blue: #3b82f6;
+            --whatsapp-green: #25D366;
+            --dark-bg: #020617;
+            --glass-card: rgba(15, 23, 42, 0.8);
+        }
+        
+        body {
+            background: radial-gradient(circle at top right, #1e293b, #020617);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .hire-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 35px;
+            /* Modern Squircle shape */
+            border: 2px solid var(--accent-blue);
+            object-fit: cover;
+            padding: 5px;
+            background: #0f172a;
+        }
+        
+        .status-dot {
+            width: 15px;
+            height: 15px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            right: 5px;
+            border: 3px solid var(--dark-bg);
+            box-shadow: 0 0 10px var(--whatsapp-green);
+        }
+        
+        h1 {
+            font-size: 1.6rem;
+            margin: 10px 0 5px;
+            font-weight: 800;
+        }
+        
+        .title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .brand {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp-green);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+        
+        .btn-email {
+            background: var(--accent-blue);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-other {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.1);
+        }
+        
+        .footer-logo {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #475569;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hire-card">
+        <div class="profile-container">
+            <img src="profile.jpeg" alt="Amegbor Emmanuel" class="profile-img">
+            <div class="status-dot"></div>
+        </div>
+
+        <span class="title">IT Student & Developer</span>
+        <h1>Amegbor Emmanuel Kwadwo</h1>
+        <p class="brand">Founder, HestTech Solutions</p>
+
+        <div class="contact-stack">
+            <a href="https://wa.me/233531372310?text=Hello%20Emmanuel,%20I'm%20contacting%20you%20from%20HestTech%20Solutions." target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+
+            <a href="mailto:emmanuelamegbor26@gmail.com" class="btn btn-email">
+                <i class="fas fa-envelope"></i> Send an Email
+            </a>
+
+            <button onclick="copyEmail()" class="btn btn-other">
+                <i class="fas fa-copy"></i> Copy Email Address
+            </button>
+        </div>
+
+        <div class="footer-logo">HESTTECH SOLUTIONS</div>
+    </div>
+
+    <script>
+        function copyEmail() {
+            navigator.clipboard.writeText('emmanuelamegbor26@gmail.com');
+            alert('Email copied to clipboard!');
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Database - TechSolutions Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>TechSolutions Dashboard</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="company-db.html"><i class="fas fa-database"></i> Company DB</a></li>
+                <li><a href="products-db.html" class="active"><i class="fas fa-box"></i> Products DB</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div class="container">
+            <div class="dashboard-info">
+                <h2><i class="fas fa-shopping-cart"></i> Products Management System</h2>
+                <p>Manage products, inventory, and pricing information</p>
+                <div class="user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="currentUsername">Loading...</span>
+                    <span class="user-role" id="currentUserRole">User</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRUD Operations -->
+    <section class="crud-section">
+        <div class="container">
+            <div class="crud-container">
+                <!-- Add Product Form -->
+                <div class="crud-form">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Product</h3>
+                    <form id="addProductForm">
+                        <div class="form-group">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productCategory">Category</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Software">Software</option>
+                                    <option value="Hardware">Hardware</option>
+                                    <option value="Service">Service</option>
+                                    <option value="Consultation">Consultation</option>
+                                    <option value="Support">Support Package</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="productPrice">Price ($)</label>
+                                <input type="number" id="productPrice" min="0" step="0.01" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="productStock">Stock Quantity</label>
+                                <input type="number" id="productStock" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="productSKU">SKU Code</label>
+                                <input type="text" id="productSKU" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="productDescription">Description</label>
+                            <textarea id="productDescription" rows="3" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn">
+                            <i class="fas fa-plus"></i> Add Product
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Product Statistics -->
+                <div class="stats-section">
+                    <h3><i class="fas fa-chart-pie"></i> Product Statistics</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e3f2fd;">
+                                <i class="fas fa-boxes" style="color: #2196F3;"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Products</h4>
+                                <p id="totalProducts">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #f3e5f5;">
+                                <i class="fas fa-tags" style="color: #9c27b0;"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Categories</h4>
+                                <p id="totalCategories">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #e8f5e9;">
+                                <i class="fas fa-warehouse" style="color: #4CAF50;"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Stock</h4>
+                                <p id="totalStock">0</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #fff3e0;">
+                                <i class="fas fa-money-bill-wave" style="color: #ff9800;"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h4>Total Value</h4>
+                                <p id="totalValue">$0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Table -->
+            <div class="records-section">
+                <div class="section-header">
+                    <h3><i class="fas fa-table"></i> Products Database</h3>
+                    <div class="record-actions">
+                        <button class="btn btn-secondary" id="refreshProductsBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                        <button class="btn btn-primary" id="retrieveProductsBtn">
+                            <i class="fas fa-download"></i> Retrieve Products
+                        </button>
+                        <button class="btn btn-success" id="exportBtn">
+                            <i class="fas fa-file-export"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>SKU</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Edit Product Modal -->
+                <div class="modal-overlay" id="editProductModal" style="display: none;">
+                    <div class="modal-content">
+                        <button class="modal-close">&times;</button>
+                        <h3><i class="fas fa-edit"></i> Edit Product</h3>
+                        <form id="editProductForm">
+                            <input type="hidden" id="editProductId">
+                            <div class="form-group">
+                                <label for="editProductName">Product Name</label>
+                                <input type="text" id="editProductName" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editProductCategory">Category</label>
+                                    <select id="editProductCategory" required>
+                                        <option value="Software">Software</option>
+                                        <option value="Hardware">Hardware</option>
+                                        <option value="Service">Service</option>
+                                        <option value="Consultation">Consultation</option>
+                                        <option value="Support">Support Package</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProductPrice">Price ($)</label>
+                                    <input type="number" id="editProductPrice" min="0" step="0.01" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="editProductStock">Stock Quantity</label>
+                                    <input type="number" id="editProductStock" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="editProductSKU">SKU Code</label>
+                                    <input type="text" id="editProductSKU" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="editProductDescription">Description</label>
+                                <textarea id="editProductDescription" rows="3" required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn">
+                                <i class="fas fa-save"></i> Update Product
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Distribution -->
+            <div class="category-distribution">
+                <h3><i class="fas fa-chart-bar"></i> Category Distribution</h3>
+                <div class="distribution-chart">
+                    <div class="chart-placeholder">
+                        <canvas id="categoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TechSolutions Inc. - INF 313 Final Project</p>
+            <p>Group 10 | Product Management System</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Check authentication
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+
+            if (!currentUser) {
+                showMessage('Please login to access the dashboard', 'error');
+                setTimeout(() => {
+                    window.location.href = '../auth/login.html';
+                }, 1500);
+                return;
+            }
+
+            // Display user info
+            document.getElementById('currentUsername').textContent = currentUser.username;
+            document.getElementById('currentUserRole').textContent = currentUser.role;
+
+            // Load products
+            loadProducts();
+
+            // Add event listeners
+            document.getElementById('addProductForm').addEventListener('submit', addProduct);
+            document.getElementById('retrieveProductsBtn').addEventListener('click', loadProducts);
+            document.getElementById('refreshProductsBtn').addEventListener('click', loadProducts);
+            document.getElementById('exportBtn').addEventListener('click', exportToCSV);
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            // Edit modal close button
+            document.querySelector('#editProductModal .modal-close').addEventListener('click', function() {
+                document.getElementById('editProductModal').style.display = 'none';
+            });
+
+            // Edit form submission
+            document.getElementById('editProductForm').addEventListener('submit', updateProduct);
+        });
+
+        let productsChart = null;
+
+        function loadProducts() {
+            const products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+            displayProducts(products);
+            updateProductStats(products);
+            updateCategoryChart(products);
+        }
+
+        function displayProducts(products) {
+            const tbody = document.querySelector('#productsTable tbody');
+            tbody.innerHTML = '';
+
+            if (products.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="8" style="text-align: center; padding: 40px; color: #666;">
+                            <i class="fas fa-box-open" style="font-size: 2rem; margin-bottom: 15px; display: block;"></i>
+                            No products found. Add your first product above.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td><strong>${product.name}</strong></td>
+                    <td>
+                        <span class="category-badge" style="background: ${getCategoryColor(product.category)}">
+                            ${product.category}
+                        </span>
+                    </td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>
+                        <span class="stock-indicator ${product.stock > 10 ? 'in-stock' : 'low-stock'}">
+                            ${product.stock}
+                        </span>
+                    </td>
+                    <td><code>${product.sku || 'N/A'}</code></td>
+                    <td class="description-cell">${product.description}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="action-btn edit-btn" onclick="openEditProductModal(${product.id})">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getCategoryColor(category) {
+            const colors = {
+                'Software': '#2196F3',
+                'Hardware': '#FF9800',
+                'Service': '#4CAF50',
+                'Consultation': '#9C27B0',
+                'Support': '#F44336'
+            };
+            return colors[category] || '#607D8B';
+        }
+
+        function addProduct(e) {
+            e.preventDefault();
+
+            const newProduct = {
+                id: Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                sku: document.getElementById('productSKU').value,
+                description: document.getElementById('productDescription').value,
+                createdAt: new Date().toISOString()
+            };
+
+            const products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+            products.push(newProduct);
+            localStorage.setItem('productsDatabase', JSON.stringify(products));
+
+            showMessage('Product added successfully!', 'success');
+            document.getElementById('addProductForm').reset();
+            loadProducts();
+        }
+
+        function openEditProductModal(id) {
+            const products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+            const product = products.find(p => p.id === id);
+
+            if (product) {
+                document.getElementById('editProductId').value = product.id;
+                document.getElementById('editProductName').value = product.name;
+                document.getElementById('editProductCategory').value = product.category;
+                document.getElementById('editProductPrice').value = product.price;
+                document.getElementById('editProductStock').value = product.stock;
+                document.getElementById('editProductSKU').value = product.sku;
+                document.getElementById('editProductDescription').value = product.description;
+
+                document.getElementById('editProductModal').style.display = 'flex';
+            }
+        }
+
+        function updateProduct(e) {
+            e.preventDefault();
+
+            const id = parseInt(document.getElementById('editProductId').value);
+            const updatedProduct = {
+                id: id,
+                name: document.getElementById('editProductName').value,
+                category: document.getElementById('editProductCategory').value,
+                price: parseFloat(document.getElementById('editProductPrice').value),
+                stock: parseInt(document.getElementById('editProductStock').value),
+                sku: document.getElementById('editProductSKU').value,
+                description: document.getElementById('editProductDescription').value,
+                updatedAt: new Date().toISOString()
+            };
+
+            let products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+            const index = products.findIndex(p => p.id === id);
+
+            if (index !== -1) {
+                // Keep original creation date
+                updatedProduct.createdAt = products[index].createdAt;
+                products[index] = updatedProduct;
+                localStorage.setItem('productsDatabase', JSON.stringify(products));
+
+                showMessage('Product updated successfully!', 'success');
+                document.getElementById('editProductModal').style.display = 'none';
+                loadProducts();
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                let products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('productsDatabase', JSON.stringify(products));
+
+                showMessage('Product deleted successfully!', 'success');
+                loadProducts();
+            }
+        }
+
+        function updateProductStats(products) {
+            const totalProducts = products.length;
+            const totalCategories = new Set(products.map(p => p.category)).size;
+            const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
+            const totalValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('totalCategories').textContent = totalCategories;
+            document.getElementById('totalStock').textContent = totalStock.toLocaleString();
+            document.getElementById('totalValue').textContent = '$' + totalValue.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function updateCategoryChart(products) {
+            const categories = {};
+            products.forEach(product => {
+                categories[product.category] = (categories[product.category] || 0) + 1;
+            });
+
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+
+            // Destroy existing chart if it exists
+            if (productsChart) {
+                productsChart.destroy();
+            }
+
+            productsChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: Object.keys(categories),
+                    datasets: [{
+                        data: Object.values(categories),
+                        backgroundColor: [
+                            '#2196F3',
+                            '#FF9800',
+                            '#4CAF50',
+                            '#9C27B0',
+                            '#F44336',
+                            '#607D8B'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        },
+                        title: {
+                            display: true,
+                            text: 'Products by Category'
+                        }
+                    }
+                }
+            });
+        }
+
+        function exportToCSV() {
+            const products = JSON.parse(localStorage.getItem('productsDatabase') || '[]');
+
+            if (products.length === 0) {
+                showMessage('No products to export', 'error');
+                return;
+            }
+
+            // Convert to CSV
+            const headers = ['ID', 'Name', 'Category', 'Price', 'Stock', 'SKU', 'Description'];
+            const csvContent = [
+                headers.join(','),
+                ...products.map(p => [
+                    p.id,
+                    `"${p.name.replace(/"/g, '""')}"`,
+                    p.category,
+                    p.price,
+                    p.stock,
+                    p.sku,
+                    `"${p.description.replace(/"/g, '""')}"`
+                ].join(','))
+            ].join('\n');
+
+            // Create download link
+            const blob = new Blob([csvContent], {
+                type: 'text/csv'
+            });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `products_export_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            showMessage('Products exported successfully!', 'success');
+        }
+
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            showMessage('Logged out successfully', 'success');
+            setTimeout(() => {
+                window.location.href = '../index.html';
+            }, 1500);
+        }
+
+        // Additional styles
+        const additionalStyles = document.createElement('style');
+        additionalStyles.textContent = `
+            .category-badge {
+                padding: 4px 12px;
+                border-radius: 15px;
+                color: white;
+                font-size: 0.85rem;
+                font-weight: 500;
+                display: inline-block;
+            }
+            
+            .stock-indicator {
+                padding: 4px 10px;
+                border-radius: 10px;
+                font-weight: 600;
+                display: inline-block;
+                min-width: 40px;
+                text-align: center;
+            }
+            
+            .in-stock {
+                background: #e8f5e9;
+                color: #2e7d32;
+            }
+            
+            .low-stock {
+                background: #ffebee;
+                color: #c62828;
+            }
+            
+            .description-cell {
+                max-width: 200px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .stat-card {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            }
+            
+            .stat-icon {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+            }
+            
+            .stat-info h4 {
+                color: #666;
+                font-size: 0.9rem;
+                margin-bottom: 5px;
+            }
+            
+            .stat-info p {
+                color: #1a237e;
+                font-size: 1.5rem;
+                font-weight: 600;
+                margin: 0;
+            }
+            
+            .category-distribution {
+                background: white;
+                padding: 30px;
+                border-radius: 10px;
+                margin-top: 40px;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            }
+            
+            .category-distribution h3 {
+                color: #1a237e;
+                margin-bottom: 30px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            
+            .chart-placeholder {
+                height: 300px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            @media (max-width: 768px) {
+                .stats-grid {
+                    grid-template-columns: 1fr;
+                }
+                
+                .record-actions {
+                    flex-direction: column;
+                    gap: 10px;
+                }
+                
+                .record-actions .btn {
+                    width: 100%;
+                }
+            }
+        `;
+        document.head.appendChild(additionalStyles);
+    </script>
+</body>
+
+</html>

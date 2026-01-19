@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TechSolutions Inc.</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>TechSolutions</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="../pages/about.html"><i class="fas fa-info-circle"></i> About</a></li>
+                <li><a href="../pages/contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                <li><a href="register.html" class="active"><i class="fas fa-user-plus"></i> Register</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                    <p>Join our information system as a new user</p>
+                </div>
+
+                <div class="auth-form-container">
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required>
+                            <div class="error-message" id="fullNameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="registerEmail" name="email" required>
+                            <div class="error-message" id="emailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerUsername"><i class="fas fa-user-tag"></i> Username</label>
+                            <input type="text" id="registerUsername" name="username" required>
+                            <div class="error-message" id="usernameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword"><i class="fas fa-lock"></i> Password</label>
+                            <div class="password-input">
+                                <input type="password" id="registerPassword" name="password" required>
+                                <button type="button" class="toggle-password" id="toggleRegPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="passwordStrength"></div>
+                                </div>
+                                <span class="strength-text" id="strengthText">Password strength</span>
+                            </div>
+                            <div class="error-message" id="passwordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                            <div class="password-input">
+                                <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                <button type="button" class="toggle-password" id="toggleConfirmPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="error-message" id="confirmPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userRole"><i class="fas fa-user-cog"></i> Account Type</label>
+                            <select id="userRole" name="role" required>
+                                <option value="">Select account type</option>
+                                <option value="employee">Employee</option>
+                                <option value="manager">Manager</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                            <div class="error-message" id="roleError"></div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span>I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-block">
+                            <i class="fas fa-user-plus"></i> Create Account
+                        </button>
+
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="login.html">Login here</a></p>
+                        </div>
+                    </form>
+
+                    <!-- Registration Benefits -->
+                    <div class="benefits-section">
+                        <h3><i class="fas fa-check-circle"></i> Registration Benefits</h3>
+                        <ul class="benefits-list">
+                            <li><i class="fas fa-check"></i> Access to company information system</li>
+                            <li><i class="fas fa-check"></i> Manage company database records</li>
+                            <li><i class="fas fa-check"></i> Product management capabilities</li>
+                            <li><i class="fas fa-check"></i> Generate reports and analytics</li>
+                            <li><i class="fas fa-check"></i> Role-based access control</li>
+                            <li><i class="fas fa-check"></i> 24/7 system availability</li>
+                        </ul>
+
+                        <div class="security-info">
+                            <h4><i class="fas fa-shield-alt"></i> Security Features</h4>
+                            <p>Your data is protected with industry-standard encryption and security protocols.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TechSolutions Inc. - INF 313 Final Project</p>
+            <p>Group 10 | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+
+    <style>
+        .password-strength {
+            margin-top: 10px;
+        }
+        
+        .strength-bar {
+            height: 5px;
+            background: #eee;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 5px;
+        }
+        
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            background: #f44336;
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+        
+        .strength-text {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        
+        .benefits-section {
+            background: #e3f2fd;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .benefits-section h3 {
+            color: #1a237e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .benefits-list li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .benefits-list i {
+            color: #4CAF50;
+        }
+        
+        .terms-link {
+            color: #2196F3;
+            text-decoration: none;
+        }
+        
+        .terms-link:hover {
+            text-decoration: underline;
+        }
+        
+        .security-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .security-info h4 {
+            color: #1a237e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</body>
+
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hire Amegbor Emmanuel | HestTech Solutions</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+         :root {
+            --accent-blue: #3b82f6;
+            --whatsapp-green: #25D366;
+            --dark-bg: #020617;
+            --glass-card: rgba(15, 23, 42, 0.8);
+        }
+        
+        body {
+            background: radial-gradient(circle at top right, #1e293b, #020617);
+            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .hire-card {
+            background: var(--glass-card);
+            backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .profile-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 35px;
+            /* Modern Squircle shape */
+            border: 2px solid var(--accent-blue);
+            object-fit: cover;
+            padding: 5px;
+            background: #0f172a;
+        }
+        
+        .status-dot {
+            width: 15px;
+            height: 15px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            position: absolute;
+            bottom: 10px;
+            right: 5px;
+            border: 3px solid var(--dark-bg);
+            box-shadow: 0 0 10px var(--whatsapp-green);
+        }
+        
+        h1 {
+            font-size: 1.6rem;
+            margin: 10px 0 5px;
+            font-weight: 800;
+        }
+        
+        .title {
+            color: var(--accent-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .brand {
+            color: #64748b;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+        
+        .contact-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 18px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-whatsapp {
+            background: var(--whatsapp-green);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.2);
+        }
+        
+        .btn-email {
+            background: var(--accent-blue);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-other {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            filter: brightness(1.1);
+        }
+        
+        .footer-logo {
+            margin-top: 35px;
+            font-size: 0.75rem;
+            color: #475569;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <ul class="nav-menu">
+        <li><a href="../index.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+        <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li><a href="../auth/login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="../auth/register.html"><i class="fas fa-user-plus"></i> Register</a></li>
+    </ul>
+
+    <div class="hire-card">
+        <div class="profile-container">
+            <img src="profile.jpeg" alt="Amegbor Emmanuel" class="profile-img">
+            <div class="status-dot"></div>
+        </div>
+
+        <span class="title">IT Student & Developer</span>
+        <h1>Amegbor Emmanuel Kwadwo</h1>
+        <p class="brand">Founder, HestTech Solutions</p>
+
+        <div class="contact-stack">
+            <a href="https://wa.me/233531372310?text=Hello%20Emmanuel,%20I'm%20contacting%20you%20from%20HestTech%20Solutions." target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+
+            <a href="mailto:lynxalexander57@gmail.com" class="btn btn-email">
+                <i class="fas fa-envelope"></i> Send an Email
+            </a>
+
+            <button onclick="copyEmail()" class="btn btn-other">
+                <i class="fas fa-copy"></i> Copy Email Address
+            </button>
+        </div>
+
+        <div class="footer-logo">HESTTECH SOLUTIONS</div>
+    </div>
+
+    <script>
+        function copyEmail() {
+            navigator.clipboard.writeText('emmanuelamegbor26@gmail.com');
+            alert('Email copied to clipboard!');
+        }
+    </script>
+
+</body>
+
+</html>
